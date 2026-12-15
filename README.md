@@ -2,7 +2,7 @@
 
 ## Repository
 
-`<add the public GitHub repository URL here after pushing>`
+`https://github.com/KJeanpol/FullStack-Ridgline`
 
 ## How to Run
 
