@@ -1,0 +1,10 @@
+{
+  "_comment": "Configurable approval policy (approval_rules.md). Ops can change these numbers without a code release - see Production decision log.",
+  "specialist_only_max_discount_pct": 15,
+  "specialist_only_max_net_total": 25000,
+  "vp_min_discount_pct": 25,
+  "low_confidence_threshold": 0.85,
+  "stale_stock_hours": 24,
+  "stale_export_hours": 36,
+  "duplicate_window_hours": 24
+}

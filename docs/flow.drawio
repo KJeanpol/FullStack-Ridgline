@@ -1,0 +1,92 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Flow" id="flow1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="s1" value="Draft quote arrives&#10;(draft_quotes.json)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="320" y="20" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="Resolve price per line&#10;(contract if valid, else list;&#10;expired contract recorded, not used)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="300" y="100" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Check stock per line&#10;(retry+backoff; stale/insufficient/&#10;not-found/out-of-stock flagged)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="300" y="190" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="Compute net_total,&#10;effective_discount_pct" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="300" y="280" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="Low-confidence lines flagged&#10;for specialist (&lt;0.85)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="300" y="360" width="260" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d1" value="Duplicate of a draft&#10;in the last 24h?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;" vertex="1" parent="1">
+          <mxGeometry x="330" y="440" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s_dup" value="status = duplicate&#10;duplicate_of = original draft_id&#10;no approval request created" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;" vertex="1" parent="1">
+          <mxGeometry x="600" y="450" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d2" value="Tier?&#10;(config/approval_rules.json)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;" vertex="1" parent="1">
+          <mxGeometry x="330" y="560" width="200" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s_so" value="specialist_only&#10;approver_id = null" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="700" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s_mgr" value="approver_required&#10;approver = regional manager&#10;for customer region (or backup)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="320" y="700" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s_vp" value="approver_required&#10;approver = VP of Sales" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="620" y="700" width="220" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s6" value="Persist quote (SQLite)&#10;write outputs/routing_results.json" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" vertex="1" parent="1">
+          <mxGeometry x="300" y="800" width="260" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s7" value="Specialist reviews &amp; decides&#10;(any of 3, not the preparer)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" vertex="1" parent="1">
+          <mxGeometry x="150" y="900" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" value="Approver decides&#10;(only if approver_required;&#10;routed manager/VP or backup)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" vertex="1" parent="1">
+          <mxGeometry x="470" y="900" width="260" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d3" value="Both required&#10;decisions = approved?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;" vertex="1" parent="1">
+          <mxGeometry x="320" y="1000" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s_ok" value="Quote cleared to reach customer&#10;(human approval complete)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="140" y="1120" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s_rej" value="Rejected&#10;(final; no further action)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1120" width="220" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="audit" value="Every step above writes an audit_log row:&#10;who, what, when, before/after" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontStyle=2;dashed=1" vertex="1" parent="1">
+          <mxGeometry x="620" y="800" width="240" height="320" as="geometry" />
+        </mxCell>
+
+        <mxCell id="f1" edge="1" parent="1" source="s1" target="s2" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="s2" target="s3" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="s3" target="s4" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="s4" target="s5" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f5" edge="1" parent="1" source="s5" target="d1" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f6" value="yes" edge="1" parent="1" source="d1" target="s_dup" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f7" value="no" edge="1" parent="1" source="d1" target="d2" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f8" value="specialist_only" edge="1" parent="1" source="d2" target="s_so" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f9" value="manager" edge="1" parent="1" source="d2" target="s_mgr" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f10" value="vp" edge="1" parent="1" source="d2" target="s_vp" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f11" edge="1" parent="1" source="s_so" target="s6" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f12" edge="1" parent="1" source="s_mgr" target="s6" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f13" edge="1" parent="1" source="s_vp" target="s6" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f14" edge="1" parent="1" source="s6" target="s7" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f15" edge="1" parent="1" source="s6" target="s8" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f16" edge="1" parent="1" source="s7" target="d3" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f17" edge="1" parent="1" source="s8" target="d3" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f18" value="yes" edge="1" parent="1" source="d3" target="s_ok" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f19" value="either rejected" edge="1" parent="1" source="d3" target="s_rej" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

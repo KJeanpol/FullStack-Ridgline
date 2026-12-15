@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="AWS Production" id="aws1">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="users" value="Specialists / Managers / VP&#10;(browser or internal client)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="extraction" value="Extraction team's service&#10;(produces draft quotes)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sap" value="SAP (on-premises)&#10;system of record&#10;READ-ONLY nightly export only" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;" vertex="1" parent="1">
+          <mxGeometry x="40" y="260" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="stockapi" value="Ridgeline Stock API&#10;(on-prem / Ridgeline IT)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="220" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="waf" value="AWS WAF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" vertex="1" parent="1">
+          <mxGeometry x="340" y="40" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="apigw" value="Amazon API Gateway&#10;(REST: /quotes, /approve, /reject)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="340" y="120" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cognito" value="Amazon Cognito / IAM auth&#10;(replaces X-User-Id header)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="620" y="120" width="220" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vpc" value="VPC" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;verticalAlign=top;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="340" y="220" width="560" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2" value="EC2 Auto Scaling Group&#10;(app/api.py + review_service.py +&#10;quote_processing.py + approval_routing.py)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="370" y="260" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda_stock" value="Lambda: stock-check worker&#10;(httpx client, retry/backoff)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="660" y="260" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sqs" value="Amazon SQS&#10;draft-quotes-queue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="370" y="360" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dlq" value="SQS DLQ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;" vertex="1" parent="1">
+          <mxGeometry x="620" y="360" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="appconfig" value="AWS AppConfig&#10;approval_rules config profile&#10;(canary deploy + alarm rollback)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="370" y="440" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="secrets" value="AWS Secrets Manager&#10;(stock API creds, future API keys)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="660" y="440" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="privatelink" value="PrivateLink / Transit Gateway&#10;to Ridgeline on-prem network" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;" vertex="1" parent="1">
+          <mxGeometry x="370" y="530" width="260" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dynamo" value="Amazon DynamoDB&#10;quotes + audit_log&#10;(conditional writes, PITR, no delete perms)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="960" y="260" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Amazon S3&#10;- nightly reporting export landing&#10;- draft_quotes landing&#10;- routing_results.json archive" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="960" y="360" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="eventbridge" value="Amazon EventBridge&#10;(nightly export trigger,&#10;SLA-breach scheduled checks)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="960" y="460" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sns" value="Amazon SNS&#10;notify routed approver" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="960" y="550" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="kms" value="AWS KMS&#10;(encrypt S3 / DynamoDB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" vertex="1" parent="1">
+          <mxGeometry x="960" y="630" width="260" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cw" value="Amazon CloudWatch&#10;metrics: draft-to-approval time,&#10;stock API error/retry rate,&#10;queue depth/age, duplicate rate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="260" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="xray" value="AWS X-Ray&#10;distributed tracing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="370" width="260" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" edge="1" parent="1" source="users" target="waf" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="waf" target="apigw" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="apigw" target="cognito" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="apigw" target="ec2" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="extraction" target="sqs" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="sqs" target="ec2" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="sqs" target="dlq" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="ec2" target="lambda_stock" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="lambda_stock" target="privatelink" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="privatelink" target="stockapi" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" value="read-only nightly export" edge="1" parent="1" source="privatelink" target="sap" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="ec2" target="appconfig" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="ec2" target="secrets" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="ec2" target="dynamo" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="ec2" target="s3" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="eventbridge" target="s3" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="dynamo" target="sns" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="sns" target="users" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="s3" target="kms" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="dynamo" target="kms" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="ec2" target="cw" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="lambda_stock" target="cw" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="ec2" target="xray" style="html=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="note" value="EC2 ASG hosts the service built in this exercise unchanged (api.py/review_service.py/quote_processing.py/approval_routing.py). DynamoDB replaces the SQLite store 1:1 (quotes + audit_log tables) for durability, scale, and conditional writes. AppConfig replaces the local approval_rules.json file so Ridgeline changes the policy via a config deployment, not a code release." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="340" y="640" width="560" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

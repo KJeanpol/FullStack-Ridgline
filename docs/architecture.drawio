@@ -1,0 +1,69 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Architecture" id="arch1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="src_draft" value="draft_quotes.json&#10;(extraction team)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="src_db" value="reporting_db/*.csv&#10;(read-only nightly export)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="src_stock" value="Stock API&#10;(mock_stock_api.py)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="src_config" value="config/approval_rules.json" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p1" value="Phase 1&#10;quote_processing.py + pricing.py + stock_client.py&#10;(pricing, stock checks, retry/backoff)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="300" y="120" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="Phase 2&#10;approval_routing.py&#10;(tiers, backup approver, duplicates)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="620" y="120" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="Phase 3&#10;store.py + review_service.py + api.py&#10;(RBAC, approve/reject, pending queues)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="620" y="280" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="Phase 4&#10;audit.py&#10;(who/what/when, before/after)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="620" y="420" width="260" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="main" value="main.py&#10;pipeline entrypoint" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;" vertex="1" parent="1">
+          <mxGeometry x="960" y="40" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="out_json" value="outputs/routing_results.json" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;" vertex="1" parent="1">
+          <mxGeometry x="960" y="140" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="out_sqlite" value="outputs/app.db (SQLite)&#10;quotes + audit_log" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;" vertex="1" parent="1">
+          <mxGeometry x="960" y="240" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="src_draft" target="p1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="src_db" target="p1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="src_stock" target="p1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="src_config" target="p2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="pricing+stock result" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p1" target="p2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="routing result" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p2" target="main"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="main" target="out_json"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="main" target="out_sqlite"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" value="persists quote" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p2" target="p3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" value="reads/writes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p3" target="out_sqlite"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" value="records every action" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p3" target="p4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="p4" target="out_sqlite"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="human" value="Specialist / Manager / VP&#10;(via X-User-Id header)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" vertex="1" parent="1">
+          <mxGeometry x="960" y="340" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="GET/POST /quotes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="human" target="p3"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="note" value="SAP (on-prem system of record): never connected to, never written to. Pricing/stock/customer data is read only from the nightly reporting export and the hourly stock API." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="500" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
